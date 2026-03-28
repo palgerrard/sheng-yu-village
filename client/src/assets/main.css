@@ -1,0 +1,400 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==================== 全局基础样式 ==================== */
+
+@layer base {
+  :root {
+    /* 古风配色 */
+    --color-bg-primary: #1a1a2e;
+    --color-bg-secondary: #16213e;
+    --color-bg-card: #0f3460;
+    --color-text-primary: #e8e0d0;
+    --color-text-secondary: #8a8078;
+    --color-accent: #e94560;
+    --color-gold: #f0c040;
+    --color-ink: #2c1810;
+    /* iOS 安全区域 */
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  body {
+    @apply bg-pal-dark text-pal-text antialiased;
+    font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    /* 防止移动端意外的拉拽/缩放 */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    overscroll-behavior: none;
+  }
+
+  /* 允许可滚动内容区域的文字选择 */
+  .overflow-y-auto, .overflow-x-auto {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  #app {
+    height: 100vh;
+    height: 100dvh; /* 动态视口高度，解决移动端地址栏问题 */
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 选中文字颜色 */
+  ::selection {
+    background: #e9456040;
+    color: #f5e6c8;
+  }
+}
+
+/* ==================== 移动端触摸优化 ==================== */
+
+@media (max-width: 767px) {
+  /* 点击目标最小 44px (Apple HIG) */
+  button, a, select, [role="button"] {
+    min-height: 36px;
+    min-width: 36px;
+  }
+
+  /* 输入框 16px 防止 iOS 自动放大 */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  /* 安全区域底部填充 */
+  .safe-area-bottom {
+    padding-bottom: calc(var(--safe-area-bottom) + 4px);
+  }
+}
+
+/* ==================== 隐藏滚动条（Tab 横向滚动用） ==================== */
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==================== 像素风格滚动条 ==================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #16213e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0f3460;
+  border: 1px solid #16213e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e94560;
+}
+
+::-webkit-scrollbar-corner {
+  background: #16213e;
+}
+
+/* ==================== 过渡动画 ==================== */
+
+/* 事件流入场 */
+.event-enter-active {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.event-enter-from {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+/* 淡入 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* 滑入（侧边栏） */
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.3s ease;
+}
+
+.slide-enter-from {
+  transform: translateX(-100%);
+}
+
+.slide-leave-to {
+  transform: translateX(-100%);
+}
+
+/* ==================== 自定义组件样式 ==================== */
+
+@layer components {
+  /* 游戏按钮 */
+  .btn-game {
+    @apply px-4 py-2 rounded text-sm font-medium transition-all duration-150;
+    @apply border border-pal-blue text-pal-cream;
+    background: linear-gradient(180deg, #1e2a4a 0%, #16213e 100%);
+  }
+
+  .btn-game:hover {
+    @apply border-pal-red;
+    background: linear-gradient(180deg, #2a1a2e 0%, #1a1a2e 100%);
+    box-shadow: 0 0 12px #e9456040;
+  }
+
+  .btn-game:active {
+    transform: translateY(1px);
+  }
+
+  .btn-game-primary {
+    @apply bg-pal-red border-pal-red text-white;
+  }
+
+  .btn-game-primary:hover {
+    @apply bg-red-500;
+    box-shadow: 0 0 16px #e9456060;
+  }
+
+  /* 游戏面板 */
+  .panel-game {
+    @apply bg-pal-navy rounded-lg border border-pal-blue/30 p-4;
+  }
+
+  /* 属性条 */
+  .bar-container {
+    @apply h-2 rounded-full bg-pal-dark overflow-hidden;
+  }
+
+  .bar-fill {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+  }
+
+  /* Tab 按钮 */
+  .tab-btn {
+    @apply px-3 py-1.5 text-sm rounded transition-all duration-150;
+    @apply text-pal-muted hover:text-pal-cream;
+  }
+
+  .tab-btn.active {
+    @apply bg-pal-blue text-pal-gold font-medium;
+  }
+
+  /* 事件卡片 */
+  .event-card {
+    @apply py-1.5 px-3 rounded text-sm border-l-2;
+    @apply bg-pal-navy/60 text-pal-text;
+    animation: event-slide-in 0.3s ease-out;
+  }
+
+  .event-card.dialogue {
+    @apply border-pal-gold;
+  }
+
+  .event-card.action {
+    @apply border-pal-green;
+  }
+
+  .event-card.reasoning {
+    @apply border-purple-400;
+  }
+
+  .event-card.relationship_change {
+    @apply border-pal-red;
+  }
+
+  .event-card.directive {
+    @apply border-blue-400;
+  }
+
+  .event-card.system {
+    @apply border-gray-500;
+  }
+
+  /* 事件图标 */
+  .event-icon {
+    @apply text-sm leading-none flex-shrink-0;
+    width: 1.1em;
+    text-align: center;
+  }
+
+  /* 时间分隔线 */
+  .event-time-divider {
+    @apply flex items-center gap-2 py-1.5 my-1;
+  }
+
+  .event-time-line {
+    @apply flex-1 h-px;
+    background: linear-gradient(90deg, transparent, #0f346060, transparent);
+  }
+
+  .event-time-label {
+    @apply text-xs text-pal-muted whitespace-nowrap px-2;
+    letter-spacing: 0.05em;
+  }
+
+  /* 工具标签 badge */
+  .action-tool-badge {
+    @apply text-xs px-1.5 py-0.5 rounded-full font-medium;
+    background: #0f346060;
+    color: #8ec8f0;
+    border: 1px solid #0f346080;
+  }
+
+  /* 状态变化标签 */
+  .state-change-tag {
+    @apply text-xs px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5;
+    font-size: 0.65rem;
+    line-height: 1;
+  }
+
+  .state-change-tag.tag-good {
+    background: #16a34a18;
+    color: #4ade80;
+    border: 1px solid #16a34a30;
+  }
+
+  .state-change-tag.tag-warn {
+    background: #ca8a0418;
+    color: #fbbf24;
+    border: 1px solid #ca8a0430;
+  }
+
+  .state-change-tag.tag-danger {
+    background: #dc262618;
+    color: #f87171;
+    border: 1px solid #dc262630;
+  }
+
+  .state-change-tag.tag-gold {
+    background: #f0c04018;
+    color: #f0c040;
+    border: 1px solid #f0c04030;
+  }
+
+  .state-change-tag.tag-neutral {
+    background: #64748b18;
+    color: #94a3b8;
+    border: 1px solid #64748b30;
+  }
+
+  /* 对话气泡 */
+  .dialogue-bubble {
+    @apply rounded-lg px-3 py-2 text-sm max-w-[80%];
+    background: linear-gradient(135deg, #1e2a4a 0%, #16213e 100%);
+    border: 1px solid #0f346060;
+  }
+
+  /* 闪闪发光效果 */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(240, 192, 64, 0.1),
+      transparent
+    );
+    animation: shimmer-move 3s infinite;
+  }
+
+  /* 状态指示灯 */
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-dot.online {
+    @apply bg-green-400;
+    box-shadow: 0 0 4px #4ade80;
+  }
+
+  .status-dot.offline {
+    @apply bg-gray-500;
+  }
+
+  .status-dot.busy {
+    @apply bg-yellow-400;
+    box-shadow: 0 0 4px #facc15;
+  }
+}
+
+/* ==================== 关键帧动画 ==================== */
+
+@keyframes event-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer-move {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(233, 69, 96, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(233, 69, 96, 0.6);
+  }
+}
+
+/* ==================== 工具类 ==================== */
+
+@layer utilities {
+  .text-glow-gold {
+    text-shadow: 0 0 8px rgba(240, 192, 64, 0.5);
+  }
+
+  .text-glow-red {
+    text-shadow: 0 0 8px rgba(233, 69, 96, 0.5);
+  }
+
+  .border-glow {
+    box-shadow: 0 0 8px rgba(15, 52, 96, 0.6),
+                inset 0 0 8px rgba(15, 52, 96, 0.2);
+  }
+
+  /* 像素边框效果 */
+  .pixel-border {
+    border: 2px solid #0f3460;
+    box-shadow:
+      2px 2px 0 #0a1e3a,
+      -1px -1px 0 #1e3a6a;
+  }
+}

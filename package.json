@@ -1,0 +1,52 @@
+{
+  "name": "sheng-yu-village",
+  "version": "1.0.0",
+  "description": "盛渔村：虚拟人生 - AI Agent 沙盒模拟游戏",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:shared\" \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:shared": "cd shared && npm run dev",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "build": "npm run build:shared && npm run build:server && npm run build:client",
+    "build:shared": "cd shared && npm run build",
+    "build:server": "cd server && npm run build",
+    "build:client": "cd client && npm run build",
+    "start": "cd server && npm start",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "lint": "eslint . --ext .ts,.vue --max-warnings 0",
+    "typecheck": "npm run typecheck:server && npm run typecheck:client",
+    "typecheck:server": "cd server && npx tsc --noEmit",
+    "typecheck:client": "cd client && npx vue-tsc --noEmit",
+    "test": "npm run test:server",
+    "test:server": "cd server && npx vitest run",
+    "test:client": "cd client && npx vitest run",
+    "test:watch": "cd server && npx vitest",
+    "test:coverage": "cd server && npx vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "@vitest/coverage-v8": "^1.1.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.55.0",
+    "eslint-plugin-vue": "^9.19.2",
+    "typescript": "^5.3.3",
+    "vitest": "^1.1.0"
+  },
+  "keywords": [
+    "game",
+    "ai-agent",
+    "simulation",
+    "pal",
+    "xianjian"
+  ],
+  "author": "",
+  "license": "MIT"
+}
